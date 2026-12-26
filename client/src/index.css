@@ -255,6 +255,7 @@ body {
   padding: 2.5rem;
   height: 100vh;
   overflow-y: auto;
+  scrollbar-gutter: stable; /* long and short pages keep the same width */
   max-width: none;
   margin: 0;
 }
@@ -4146,12 +4147,13 @@ h1, h2, h3, h4, h5, h6 { font-weight: 700; letter-spacing: -0.02em; }
    check; one large DSA number is the only loud thing on the page.
    ====================================================================== */
 .cc-dash { display: flex; flex-direction: column; gap: 1.75rem; padding-top: 2rem; }
+/* The day buttons get their own column, so a long greeting wraps beside them
+   and they stay in the same spot on every day. */
 .cc-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
   gap: 1rem 1.5rem;
-  flex-wrap: wrap;
 }
 .cc-greet {
   margin: 0;
@@ -4187,31 +4189,7 @@ h1, h2, h3, h4, h5, h6 { font-weight: 700; letter-spacing: -0.02em; }
 .cc-days button:hover { color: var(--text-primary); }
 .cc-days button.active { background: var(--surface-2); color: var(--text-primary); }
 .cc-days .cc-day-step { width: 32px; padding: 0; display: flex; align-items: center; justify-content: center; }
-.cc-quick {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  height: 38px;
-  padding: 0 0.8rem;
-  border-radius: 12px;
-  border: 1px solid var(--hairline);
-  background: var(--surface-1);
-  color: var(--text-primary);
-  font: inherit;
-  font-size: 0.85rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-.cc-quick:hover { border-color: var(--hairline-strong); }
-.cc-quick kbd {
-  font: inherit;
-  font-size: 0.7rem;
-  color: var(--text-muted);
-  padding: 0.05rem 0.35rem;
-  border-radius: 5px;
-  border: 1px solid var(--hairline-strong);
-}
-.cc-days button:focus-visible, .cc-quick:focus-visible, .cc-check:focus-visible,
+.cc-days button:focus-visible, .cc-check:focus-visible,
 .cc-link:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 2px; }
 
 .cc-grid {
@@ -4330,6 +4308,15 @@ h1, h2, h3, h4, h5, h6 { font-weight: 700; letter-spacing: -0.02em; }
 .cc-add input { border-color: transparent; background: transparent; padding: 0 0.25rem; }
 .cc-add input:focus { outline: none; border-color: var(--hairline-strong); background: var(--surface-2); }
 .cc-add input::placeholder { color: var(--text-muted); }
+.cc-add kbd {
+  flex: none;
+  font: inherit;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  padding: 0.05rem 0.35rem;
+  border-radius: 5px;
+  border: 1px solid var(--hairline-strong);
+}
 
 .cc-figure { display: flex; align-items: baseline; gap: 0.6rem; margin: 0.4rem 0 0.6rem; }
 .cc-figure strong {
@@ -4377,7 +4364,8 @@ h1, h2, h3, h4, h5, h6 { font-weight: 700; letter-spacing: -0.02em; }
 }
 @media (max-width: 720px) {
   .cc-dash { padding-top: 0.5rem; }
-  .cc-quick { display: none; }
+  .cc-head { grid-template-columns: minmax(0, 1fr); }
+  .cc-add kbd { display: none; }
   .cc-days { width: 100%; justify-content: space-between; }
 }
 
