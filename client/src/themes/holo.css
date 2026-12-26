@@ -52,7 +52,7 @@
 :root[data-theme="holo"] .ui-dialog,
 :root[data-theme="holo"] .input-control,
 :root[data-theme="holo"] .cc-days, :root[data-theme="holo"] .cc-days button,
-:root[data-theme="holo"] .cc-quick, :root[data-theme="holo"] .page-header-icon,
+:root[data-theme="holo"] .page-header-icon,
 :root[data-theme="holo"] .sidebar-nav .nav-link { border-radius: 4px !important; }
 :root[data-theme="holo"] .cc-check { border-radius: 3px; }
 

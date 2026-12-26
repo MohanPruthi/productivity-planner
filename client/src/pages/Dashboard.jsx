@@ -4,7 +4,6 @@ import { useSearchParams, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { API_BASE_URL } from '../config';
 import Loader from '../components/Loader';
-import { openQuickAdd } from '../components/QuickAdd';
 import { apiGet } from '../lib/api';
 import { useQueryState } from '../lib/useQueryState';
 import { Trash2, ChevronLeft, ChevronRight, Plus, Edit2, Check } from 'lucide-react';
@@ -336,11 +335,6 @@ const Dashboard = () => {
               <ChevronRight size={15} />
             </button>
           </div>
-          <button type="button" className="cc-quick" onClick={openQuickAdd}>
-            <Plus size={15} />
-            <span>Quick add</span>
-            <kbd>Ctrl K</kbd>
-          </button>
         </div>
       </header>
 
@@ -432,7 +426,9 @@ const Dashboard = () => {
               value={newTaskText}
               onChange={(e) => setNewTaskText(e.target.value)}
             />
-            {newTaskText.trim() && <button type="submit" className="ui-btn ui-btn-ghost">Add</button>}
+            {newTaskText.trim()
+              ? <button type="submit" className="ui-btn ui-btn-ghost">Add</button>
+              : <kbd title="Ctrl K adds a task from any page">Ctrl K</kbd>}
           </form>
         </section>
 
